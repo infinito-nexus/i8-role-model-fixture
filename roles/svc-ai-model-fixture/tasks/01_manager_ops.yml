@@ -1,0 +1,48 @@
+---
+- name: "📁 Create the build folder of '{{ application_id }}'"
+  ansible.builtin.file:
+    path: "{{ MODEL_FIXTURE_SERVER_DIR }}"
+    state: directory
+    mode: "0755"
+  delegate_to: "{{ STACK_HOST }}"
+  run_once: true
+
+- name: "🔍 List the files the server of '{{ application_id }}' has"
+  ansible.builtin.find:
+    paths: "{{ MODEL_FIXTURE_SOURCE_DIR }}"
+    recurse: true
+  register: model_fixture_source
+  delegate_to: localhost
+  become: false
+  run_once: true
+
+- name: "🔍 List the files the build folder of '{{ application_id }}' holds"
+  ansible.builtin.find:
+    paths: "{{ MODEL_FIXTURE_SERVER_DIR }}"
+    recurse: true
+  register: model_fixture_staged
+  delegate_to: "{{ STACK_HOST }}"
+  run_once: true
+
+- name: "🗑️ Remove what the server of '{{ application_id }}' no longer has"
+  ansible.builtin.file:
+    path: "{{ [MODEL_FIXTURE_SERVER_DIR, item] | path_join }}"
+    state: absent
+  loop: >-
+    {{ model_fixture_staged.files | map(attribute='path') | map('relpath', MODEL_FIXTURE_SERVER_DIR)
+       | difference(model_fixture_source.files | map(attribute='path') | map('relpath', MODEL_FIXTURE_SOURCE_DIR)) }}
+  delegate_to: "{{ STACK_HOST }}"
+  run_once: true
+  notify:
+    - compose-build
+    - compose-up
+
+- name: "📦 Copy the server of '{{ application_id }}' into the build folder"
+  stack_host_copy:
+    src: "{{ MODEL_FIXTURE_SOURCE_DIR }}/"
+    dest: "{{ MODEL_FIXTURE_SERVER_DIR }}/"
+    mode: "0644"
+    directory_mode: "0755"
+  notify:
+    - compose-build
+    - compose-up

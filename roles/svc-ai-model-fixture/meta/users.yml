@@ -1,0 +1,8 @@
+---
+fixture:
+  username: fixture
+  uid: 10004
+  gid: 10004
+  scope: container
+  accounts: []
+  description: Runtime user the self-built model fixture image creates; pinned, it owns no persisted data

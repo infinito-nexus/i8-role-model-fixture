@@ -1,0 +1,23 @@
+models = ["fixture-large", "fixture-small"]
+
+[[scenario]]
+name = "greeting"
+match = { last_message = "Hello" }
+answer = { text = "Hello, I only pretend.", usage = { input_tokens = 11, output_tokens = 7 } }
+
+[[scenario]]
+name = "two lamps asked"
+match = { last_message = "Turn on both lamps." }
+
+[scenario.answer]
+text = "One moment."
+usage = { input_tokens = 31, output_tokens = 17 }
+tool_calls = [
+  { name = "lamp_set", arguments = { lamp = "left", state = "on" } },
+  { name = "lamp_set", arguments = { lamp = "right", state = "on" } },
+]
+
+[[scenario]]
+name = "two lamps done"
+match = { tool_result = "ok" }
+answer = { text = "Both are on.", usage = { input_tokens = 53, output_tokens = 5 } }

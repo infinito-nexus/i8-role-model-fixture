@@ -1,0 +1,1 @@
+# nocheck: clean.comment -- the comment in test.sh waives a lint of core, which reads it there

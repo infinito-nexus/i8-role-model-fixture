@@ -1,0 +1,11 @@
+models = ["fixture-large", "fixture-small"]
+
+[[scenario]]
+name = "the lamp is asked for"
+match = { last_message = "Turn on the lamp." }
+answer = { tool_calls = [{ name = "lamp_set", arguments = { state = "on" } }] }
+
+[[scenario]]
+name = "the lamp is on"
+match = { last_message = "Turn on the lamp.", tool_result = { contains = "ok" } }
+answer = { text = "The lamp is on." }

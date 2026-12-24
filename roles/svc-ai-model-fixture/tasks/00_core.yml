@@ -1,0 +1,38 @@
+---
+- include_tasks: utils/once/flag.yml
+
+- name: "🛑 Refuse '{{ application_id }}' outside a test inventory"
+  ansible.builtin.include_tasks: utils/guard.yml
+
+- name: "🥾 For '{{ application_id }}': bootstrap the compose host once"
+  ansible.builtin.include_role:
+    name: sys-svc-compose
+    tasks_from: 00_core.yml
+  when: run_once_sys_svc_compose is not defined
+
+- name: "📁 Create the scenario folder of '{{ application_id }}' on every node"
+  ansible.builtin.file:
+    path: "{{ MODEL_FIXTURE_SCENARIOS_DIR }}"
+    state: directory
+    mode: "0755"
+  delegate_to: "{{ item }}"
+  run_once: true
+  loop: "{{ query('node_hosts') }}"
+
+- name: "📄 Hand out the example scenarios of '{{ application_id }}'"
+  ansible.builtin.copy:
+    src: scenarios/example.toml
+    dest: "{{ [MODEL_FIXTURE_SCENARIOS_DIR, 'example.toml'] | path_join }}"
+    mode: "0644"
+  delegate_to: "{{ item }}"
+  run_once: true
+  loop: "{{ query('node_hosts') }}"
+
+- name: "📦 Stage the server of '{{ application_id }}' for the image build"
+  ansible.builtin.include_tasks: 01_manager_ops.yml
+  when: IS_STACK_HOST | bool
+
+- name: "🔧 Setup container network for {{ application_id }}"
+  include_tasks: "{{ lookup('path_absolute', 'roles/sys-svc-compose/tasks/utils/network/routine.yml') }}"
+  vars:
+    compose_handlers_flush: true

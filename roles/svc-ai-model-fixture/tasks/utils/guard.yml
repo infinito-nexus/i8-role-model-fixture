@@ -1,0 +1,12 @@
+---
+# Param: SVC_AI_MODEL_FIXTURE  true in the inventory of a test, and in no other
+- name: "🛑 Refuse '{{ application_id }}' outside a test inventory"
+  ansible.builtin.assert:
+    that:
+      - SVC_AI_MODEL_FIXTURE is defined
+      - SVC_AI_MODEL_FIXTURE | bool
+    fail_msg: >-
+      svc-ai-model-fixture only pretends to be an AI provider. It is made for tests
+      and must never run on a real host. A test inventory deploys it with
+      SVC_AI_MODEL_FIXTURE=true. Refusing to continue.
+    quiet: true

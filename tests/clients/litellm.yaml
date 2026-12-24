@@ -1,0 +1,24 @@
+---
+model_list:
+  - model_name: over-openai
+    litellm_params:
+      model: openai/fixture-small
+      api_base: os.environ/FIXTURE_OPENAI
+      api_key: os.environ/FIXTURE_KEY
+  - model_name: over-anthropic
+    litellm_params:
+      model: anthropic/fixture-large
+      api_base: os.environ/FIXTURE_ANTHROPIC
+      api_key: os.environ/FIXTURE_KEY
+
+router_settings:
+  num_retries: 0
+  disable_cooldowns: true
+
+litellm_settings:
+  num_retries: 0
+  request_timeout: 5
+  telemetry: false
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY

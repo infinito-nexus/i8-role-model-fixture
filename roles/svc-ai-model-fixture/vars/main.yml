@@ -1,0 +1,20 @@
+---
+application_id: "svc-ai-model-fixture"
+entity_name: "{{ application_id | entity_name }}"
+
+MODEL_FIXTURE_CONTAINER: "{{ lookup('config', application_id, 'services.model-fixture.name') }}"
+MODEL_FIXTURE_IMAGE: "{{ lookup('config', application_id, 'services.model-fixture.image') }}"
+MODEL_FIXTURE_VERSION: "{{ lookup('config', application_id, 'services.model-fixture.version') }}"
+MODEL_FIXTURE_PORT: "{{ lookup('config', application_id, 'services.model-fixture.ports.internal.http') }}"
+MODEL_FIXTURE_CONNECTIONS: "{{ lookup('config', application_id, 'services.model-fixture.connections') }}"
+MODEL_FIXTURE_BODY_BYTES: "{{ lookup('config', application_id, 'services.model-fixture.body_bytes') }}"
+MODEL_FIXTURE_MEMORY_BYTES: "{{ lookup('config', application_id, 'services.model-fixture.memory_bytes') }}"
+MODEL_FIXTURE_USER: "{{ lookup('users', 'fixture').username }}"
+MODEL_FIXTURE_UID: "{{ lookup('users', 'fixture').uid }}"
+MODEL_FIXTURE_GID: "{{ lookup('users', 'fixture').gid }}"
+
+MODEL_FIXTURE_BUILD_DIR: "{{ lookup('container', application_id, 'directories.instance') }}"
+MODEL_FIXTURE_SOURCE_DIR: "{{ lookup('path_absolute', 'roles/svc-ai-model-fixture/files/python/model_fixture') }}"
+MODEL_FIXTURE_SERVER_DIR: "{{ [MODEL_FIXTURE_BUILD_DIR, 'model_fixture'] | path_join }}"
+MODEL_FIXTURE_SCENARIOS_DIR: "{{ lookup('volume', application_id, 'scenarios').source }}"
+MODEL_FIXTURE_SCENARIOS_MOUNT: "{{ lookup('volume', application_id, 'scenarios').target }}"

@@ -1,0 +1,5 @@
+---
+# nocheck: info-media  a test role without a demo video
+logo:
+  class: fa-solid fa-masks-theater
+homepage: https://github.com/infinito-nexus/i8-role-model-fixture

@@ -1,0 +1,45 @@
+---
+# nocheck: garbage-collector-required  the role keeps no data of its own; the container forgets everything on a restart
+model-fixture:
+  modes:
+    compose:
+      enabled: true
+    swarm:
+      enabled: true
+  bond: 1
+  enabled: true
+  shared: true
+  image: python
+  version: "3.14.11-alpine"
+  custom: true
+  name: model-fixture
+  connections: 32
+  body_bytes: 4194304
+  memory_bytes: 8388608
+  healthcheck:
+    flavor: http
+    path: fixture/accidents
+  min_storage: 80MB
+  cpus: "1.0"
+  mem_reservation: 32m
+  mem_limit: 256m
+  pids_limit: 64
+  ports:
+    local:
+      http: 8401
+    internal:
+      http: 8080
+  lifecycle: pre-alpha
+
+docs:
+  bond: 0.5
+  enabled: "{{ 'web-app-docs' in group_names }}"
+  shared: "{{ 'web-app-docs' in group_names }}"
+
+# nocheck: bond-baseline, variants-coverage  Semaphore controls the role from outside the variant topology and no task of the role branches on this flag, so no variant round has a polarity to exercise
+semaphore:
+  bond: 0.5
+  enabled: "{{ 'web-app-semaphore' in group_names }}"
+  shared: "{{ 'web-app-semaphore' in group_names }}"
+  control: false # nocheck: semaphore-contract  shared provider other roles consume, so pausing it would take its consumers down with it
+  status: started

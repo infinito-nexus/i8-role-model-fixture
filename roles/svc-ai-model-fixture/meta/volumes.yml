@@ -1,0 +1,8 @@
+---
+scenarios:
+  type: bind
+  source: "{{ [lookup('container', 'svc-ai-model-fixture', 'directories.volumes'), 'scenarios'] | path_join }}"
+  read_only: true
+  mounts:
+    - service: model-fixture
+      target: /scenarios
