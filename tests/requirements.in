@@ -1,4 +1,4 @@
 ansible-core==2.21.7
 anthropic==2.25.0
-litellm[proxy]==1.106.6
+litellm[proxy]==1.108.30
 openai==2.54.0
